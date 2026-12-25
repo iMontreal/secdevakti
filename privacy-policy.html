@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gizlilik Politikası — Secde Vakti</title>
+  <style>
+    :root {
+      --bg: #F7F4EE;
+      --surface: #FFFFFF;
+      --primary: #0F513E;
+      --accent: #C29B48;
+      --text: #17211D;
+      --muted: #52635B;
+      --border: #E4DFD5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 2px 12px rgba(15, 81, 62, 0.06);
+    }
+    h1 {
+      margin: 0 0 6px;
+      color: var(--primary);
+      font-size: 1.75rem;
+    }
+    .updated {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    h2 {
+      margin: 26px 0 8px;
+      color: var(--primary);
+      font-size: 1.15rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+    h3 {
+      margin: 14px 0 6px;
+      font-size: 1rem;
+      color: var(--text);
+    }
+    ul {
+      padding-left: 20px;
+      margin: 8px 0;
+    }
+    li { margin-bottom: 6px; }
+    a { color: var(--primary); }
+    code {
+      background: #F1ECE3;
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 0.9em;
+    }
+    footer {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Gizlilik Politikası — Secde Vakti</h1>
+    <p class="updated">Son güncelleme: 23 Aralık 2026</p>
+
+    <p>
+      Secde Vakti (<strong>iMontreal</strong> —
+      <a href="https://github.com/iMontreal/" target="_blank" rel="noopener noreferrer">https://github.com/iMontreal/</a>
+      — tarafından sunulmaktadır) kullanıcı gizliliğine önem verir. Bu politika, uygulamanın hangi verileri nasıl işlediğini açıklar.
+    </p>
+
+    <h2>1. Toplanan ve İşlenen Veriler</h2>
+    <h3>Konum Bilgisi (Hassas veya Yaklaşık)</h3>
+    <ul>
+      <li>Secde Vakti, bulunduğunuz şehrin namaz vakitlerini göstermek, Kıble açısını hesaplamak ve size en yakın camileri haritada sıralamak için cihazınızın konum bilgisini (<code>ACCESS_COARSE_LOCATION</code> / <code>ACCESS_FINE_LOCATION</code>) kullanır.</li>
+      <li>Konum izni vermeyi reddederseniz veya konum servisini kapatırsanız <strong>Şehri Elle Seç</strong> özelliğini kullanarak uygulamayı kullanabilirsiniz.</li>
+      <li>Konum bilginiz geliştiriciye ait herhangi bir sunucuya gönderilmez, reklam amacıyla kullanılmaz ve üçüncü taraflara satılmaz.</li>
+      <li>Son bilinen konum ve ayarlar yalnızca çevrimdışı çalışma amacıyla cihaz içi özel uygulama depolama alanında (<code>SharedPreferences</code>) tutulur ve uygulamayı kaldırdığınızda silinir.</li>
+    </ul>
+
+    <h3>Sensör Verileri (Kıble Pusulası)</h3>
+    <ul>
+      <li><strong>Kıble Pusulası</strong> özelliği cihazın yönelim / manyetometre sensörlerini yalnızca cihaz üzerinde anlık olarak kullanır. Sensör verileri kaydedilmez ve hiçbir sunucuya gönderilmez.</li>
+    </ul>
+
+    <h2>2. Üçüncü Taraf Servislere Yapılan İstekler</h2>
+    <p>Uygulama aşağıdaki herkese açık HTTPS servislerine doğrudan cihazınızdan istek gönderir:</p>
+    <ul>
+      <li><strong>AlAdhan API (<code>api.aladhan.com</code>)</strong>: Namaz vakitlerini getirmek için enlem, boylam, tarih ve hesaplama yöntemi gönderilir.</li>
+      <li><strong>Al-Quran Cloud API (<code>api.alquran.cloud</code>)</strong>: Ayet bildirimleri açıldığında seçili ayetlerin Diyanet Türkçe mealini getirmek için yalnızca ayet referansı gönderilir (kişisel veri gönderilmez).</li>
+      <li><strong>OpenStreetMap Overpass API (<code>overpass-api.de</code>, <code>overpass.private.coffee</code>)</strong>: Yakındaki camileri listelemek için enlem, boylam ve arama yarıçapı gönderilir.</li>
+      <li><strong>OpenStreetMap Nominatim (<code>nominatim.openstreetmap.org</code>)</strong>: Şehir/ilçe adını bulmak, elle şehir araması yapmak ve Overpass erişilemediğinde cami aramak için kullanılır.</li>
+      <li><strong>OpenStreetMap Harita Karoları (<code>tile.openstreetmap.org</code>)</strong>: Camiler ekranındaki harita görüntüsünü yüklemek için kullanılır.</li>
+    </ul>
+    <p>Bu servislerin kendi gizlilik politikaları geçerlidir.</p>
+
+    <h2>3. Bildirimler ve İzinler</h2>
+    <ul>
+      <li>İsteğe bağlı olarak açılan <strong>Namaz Vakti Bildirimleri</strong> için <code>POST_NOTIFICATIONS</code> ve zamanlı hatırlatma (<code>SCHEDULE_EXACT_ALARM</code>) izinleri kullanılır.</li>
+      <li>İsteğe bağlı olarak açılan <strong>Ayet Bildirimleri</strong> günde en fazla 3 defa <code>api.alquran.cloud</code> üzerinden önbelleğe alınan (veya çevrimdışı yedek) Diyanet meallerinden bildirim gönderir.</li>
+      <li>Bildirimler tamamen cihaz üzerinde planlanır; bu özellikler için reklam amaçlı bildirim atılmaz veya kişisel veri paylaşılmaz.</li>
+    </ul>
+
+    <h2>4. Reklam, Analitik ve Hesap</h2>
+    <ul>
+      <li>Uygulama tamamen ücretsizdir; reklam SDK'sı, abonelik, uygulama içi satın alma veya üçüncü taraf izleme/analitik SDK'sı içermez.</li>
+      <li>Kullanıcı hesabı oluşturma gerektirmez.</li>
+    </ul>
+
+    <h2>5. Çocukların Gizliliği</h2>
+    <p>Uygulama tüm yaş gruplarına uygundur ve kasıtlı olarak çocuklardan kişisel veri toplamaz.</p>
+
+    <h2>6. İletişim</h2>
+    <p>Bu gizlilik politikasıyla ilgili sorularınız için: <a href="mailto:secdevakti@outlook.com">secdevakti@outlook.com</a></p>
+
+    <footer>
+      Secde Vakti — iMontreal
+    </footer>
+  </main>
+</body>
+</html>
